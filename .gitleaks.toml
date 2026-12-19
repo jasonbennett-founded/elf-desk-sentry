@@ -1,0 +1,20 @@
+# gitleaks config: the default rule set plus Sentry-specific rules.
+title = "elf-desk-sentry gitleaks config"
+
+[extend]
+useDefault = true
+
+# A Sentry DSN embeds the project's public key; a leaked DSN lets anyone send
+# events into the project and burn its span quota.
+[[rules]]
+id = "sentry-dsn"
+description = "Sentry DSN (https://<key>@oNNN.ingest[.region].sentry.io/NNN)"
+regex = '''https://[0-9a-f]{32}@o\d+\.ingest(?:\.[a-z]{2})?\.sentry\.io/\d+'''
+keywords = ["sentry.io"]
+
+# Sentry org auth tokens (sntrys_), user auth tokens (sntryu_), and handoff codes (sntryh_).
+[[rules]]
+id = "sentry-auth-token"
+description = "Sentry auth/handoff token (sntrys_ / sntryu_ / sntryh_)"
+regex = '''\bsntry[suh]_[A-Za-z0-9_+/=-]{20,}'''
+keywords = ["sntrys_", "sntryu_", "sntryh_"]

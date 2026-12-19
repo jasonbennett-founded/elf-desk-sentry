@@ -1,0 +1,22 @@
+# Secrets and local config
+.env*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# Run output (traces, recordings and local databases stay local)
+logs/
+artifacts/
+recordings/
+*.sqlite
+*.db
